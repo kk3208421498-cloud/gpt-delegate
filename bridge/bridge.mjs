@@ -38,9 +38,13 @@ const readStdin = async () => {
 // ---- JSON-RPC over stdio ---------------------------------------------------
 
 const startServer = () => {
+  // On Windows the npm-installed `codex` is a .cmd shim, which spawn() can
+  // only launch through the shell.
   const child = spawn(CODEX, ['app-server'], {
     stdio: ['pipe', 'pipe', 'pipe'],
     env: process.env,
+    shell: process.platform === 'win32',
+    windowsHide: true,
   })
   let nextId = 1
   const pending = new Map()
