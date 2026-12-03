@@ -116,8 +116,8 @@ export const register: Register = on => {
     const outcome = await runTask($, { ...args, kind: 'execute', prompt: String(args.prompt ?? '') })
     const text = describeOutcome(outcome, 'execute')
     return outcome.ok
-      ? { result: { ...outcome }, content: [{ type: 'text' as const, text }] }
-      : { result: { error: outcome.error }, isError: true as const, text }
+      ? { result: text }
+      : { result: text, isError: true as const }
   })
 
   on('tool.run', { tool: 'mcp__gpt-delegate__gpt_review' }, async ($, e) => {
@@ -130,15 +130,15 @@ export const register: Register = on => {
     })
     const text = describeOutcome(outcome, 'review')
     return outcome.ok
-      ? { result: { ...outcome }, content: [{ type: 'text' as const, text }] }
-      : { result: { error: outcome.error }, isError: true as const, text }
+      ? { result: text }
+      : { result: text, isError: true as const }
   })
 
   on('tool.run', { tool: 'mcp__gpt-delegate__gpt_status' }, async $ => {
     const status = await refreshStatus($)
     const prefs = await read($, prefsAtom)
     const text = describeStatus(status, prefs)
-    return { result: { loggedIn: status.loggedIn, quota: status.quota, prefs }, content: [{ type: 'text' as const, text }] }
+    return { result: text }
   })
 
   on('command.run', { command: 'gpt' }, async $ => {
