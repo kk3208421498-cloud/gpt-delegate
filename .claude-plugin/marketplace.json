@@ -1,0 +1,13 @@
+{
+  "name": "gpt-delegate",
+  "owner": {
+    "name": "kk3208421498-cloud"
+  },
+  "plugins": [
+    {
+      "name": "gpt-delegate",
+      "source": "./"
+    }
+  ],
+  "description": "gpt-delegate: Claude 通过 ChatGPT 账号把活派给 GPT"
+}

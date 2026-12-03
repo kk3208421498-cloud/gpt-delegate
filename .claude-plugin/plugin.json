@@ -1,0 +1,10 @@
+{
+  "name": "gpt-delegate",
+  "version": "0.2.0",
+  "description": "让 Claude 通过你的 ChatGPT 账号（Codex）把活派给 GPT，侧边栏实时显示对话过程和剩余额度",
+  "author": {
+    "name": "kk3208421498-cloud"
+  },
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}
